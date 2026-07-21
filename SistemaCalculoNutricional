@@ -1,0 +1,62 @@
+import java.util.*;
+
+// Estructura de datos
+class Ingrediente {
+    String nombre;
+    double gramos;
+    String grupo;
+}
+
+public class SistemaCalculoNutricional {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("¿Cuántos ingredientes tiene tu comida? ");
+        int numIngredientes = sc.nextInt();
+        sc.nextLine(); // Limpiar el salto de línea
+
+        // Arreglo para guardar los ingredientes
+        Ingrediente[] comida = new Ingrediente[numIngredientes];
+        double totalCalorias = 0;
+
+        // Bucle para pedir datos
+        for (int i = 0; i < numIngredientes; i++) {
+            comida[i] = new Ingrediente(); // Creamos el espacio para el ingrediente
+
+            System.out.println("\nDatos del ingrediente " + (i + 1) + ":");
+            System.out.print("Nombre: ");
+            comida[i].nombre = sc.nextLine();
+
+            System.out.print("Gramos consumidos: ");
+            comida[i].gramos = sc.nextDouble();
+            sc.nextLine(); // Limpiar buffer
+
+            System.out.print("Grupo (caloría, proteína, grasa, carbohidrato): ");
+            comida[i].grupo = sc.nextLine().toLowerCase();
+
+            // Calculo directo de calorias
+            if (comida[i].grupo.equals("grasa")) {
+                totalCalorias = totalCalorias + (comida[i].gramos * 9);
+            } else if (comida[i].grupo.equals("proteína") || comida[i].grupo.equals("carbohidrato")) {
+                totalCalorias = totalCalorias + (comida[i].gramos * 4);
+            } else if (comida[i].grupo.equals("caloría")) {
+                totalCalorias = totalCalorias + comida[i].gramos;
+            } else {
+                System.out.println("Grupo no reconocido. No se sumaron calorías.");
+            }
+        }
+
+        // Mostrar resultados finales
+        System.out.println("\n--------------------------------");
+        System.out.println("Total de calorías: " + totalCalorias);
+
+        // Criterio básico: entre 500 y 800 calorías es aceptable
+        if (totalCalorias >= 500 && totalCalorias <= 800) {
+            System.out.println("El valor nutricional es: ACEPTABLE");
+        } else {
+            System.out.println("El valor nutricional es: NO ACEPTABLE");
+        }
+        System.out.println("--------------------------------");
+    }
+}
