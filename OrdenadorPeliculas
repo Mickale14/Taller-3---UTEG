@@ -1,0 +1,56 @@
+import java.util.*;
+
+// Estructura de datos simple para la película
+class Pelicula {
+    String titulo;
+    int anio;
+    String genero;
+}
+
+public class OrdenadorPeliculas {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("¿Cuántas películas quieres ingresar? ");
+        int cantidad = sc.nextInt();
+        sc.nextLine(); // Limpiar buffer
+
+        // Arreglo para nuestra lista de películas
+        Pelicula[] misPeliculas = new Pelicula[cantidad];
+
+        // Pedir los datos al usuario
+        for (int i = 0; i < cantidad; i++) {
+            misPeliculas[i] = new Pelicula();
+
+            System.out.println("\nPelícula " + (i + 1) + ":");
+            System.out.print("Título: ");
+            misPeliculas[i].titulo = sc.nextLine();
+
+            System.out.print("Año de lanzamiento: ");
+            misPeliculas[i].anio = sc.nextInt();
+            sc.nextLine(); // Limpiar buffer
+
+            System.out.print("Género: ");
+            misPeliculas[i].genero = sc.nextLine();
+        }
+
+        // Ordenamiento de burbuja hecho directamente aquí, sin llamar a otra función
+        for (int i = 0; i < cantidad - 1; i++) {
+            for (int j = 0; j < cantidad - i - 1; j++) {
+                // Si el año de la película actual es mayor que el de la siguiente, se cambian de lugar
+                if (misPeliculas[j].anio > misPeliculas[j + 1].anio) {
+                    Pelicula temporal = misPeliculas[j];
+                    misPeliculas[j] = misPeliculas[j + 1];
+                    misPeliculas[j + 1] = temporal;
+                }
+            }
+        }
+
+        // Imprimir la lista ya ordenada
+        System.out.println("\n--- Lista de Películas Ordenadas por Año ---");
+        for (int i = 0; i < cantidad; i++) {
+            System.out.println("[" + misPeliculas[i].anio + "] - " + misPeliculas[i].titulo + " (" + misPeliculas[i].genero + ")");
+        }
+        System.out.println("-------------------------------------------");
+    }
+}
